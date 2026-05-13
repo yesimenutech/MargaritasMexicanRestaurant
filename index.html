@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Margaritas Mexican Restaurant | Comida Mexicana Auténtica</title>
+    
+    <!-- Meta Tags para SEO y Redes Sociales -->
+    <meta name="description" content="Margaritas Mexican Restaurant ofrece auténtica comida mexicana en Winchester, TN. Sabor tradicional, ingredientes frescos y ambiente playero. ¡Ordena en línea o visítanos!">
+    <meta name="keywords" content="comida mexicana, restaurante mexicano, margaritas, Winchester TN, delivery mexicano, auténtico sabor">
+    <meta name="author" content="Margaritas Mexican Restaurant">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Spanish">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="restaurant">
+    <meta property="og:title" content="Margaritas Mexican Restaurant | Auténtica Comida Mexicana">
+    <meta property="og:description" content="Sabores playeros y tradición mexicana en Winchester, TN. Delivery y reservas disponibles.">
+    <meta property="og:image" content="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778706965/t4subnyi4jocp0jo5xnm.jpg">
+    <meta property="og:url" content="https://turestaurante.com">
+    <meta property="og:site_name" content="Margaritas Mexican Restaurant">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Margaritas Mexican Restaurant">
+    <meta name="twitter:description" content="Auténtica comida mexicana con un toque playero. ¡Prueba nuestras margaritas y platillos tradicionales!">
+    <meta name="twitter:image" content="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778706965/t4subnyi4jocp0jo5xnm.jpg">
+    
+    <link rel="icon" id="favicon" type="image/png" href="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778700973/jntdt5svapswqxhjndp5.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET Y ESTILOS BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* NUEVA PALETA PLAYERA: azules y verdes */
+            --color-primary: #1e88e5;        /* Azul vibrante */
+            --color-primary-hover: #0b5e8a;   /* Azul más oscuro */
+            --color-secondary: #2ecc71;       /* Verde fresco */
+            --color-secondary-hover: #27ae60;
+            --color-text-dark: #1e2a3e;       /* Azul grisáceo para texto */
+            --color-text-light: #3b5c6e;
+            --color-white: #ffffff;
+            --color-background: #f0f9ff;      /* Azul muy claro / agua */
+            --color-footer: #0a2f44;           /* Azul profundo para footer */
+            --color-accent-sand: #f9e7cf;      /* Arena */
+            --font-serif: 'PT Serif', Georgia, serif;
+            --font-sans: 'Open Sans', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background-color: var(--color-background);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== NAVBAR MEJORADA ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-sans);
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--color-primary);
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .navbar-brand:hover {
+            color: var(--color-primary-hover);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--color-text-dark);
+            letter-spacing: 1px;
+            transition: color 0.3s ease, border-bottom 0.3s;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .navbar-toggler {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .toggler-icon {
+            width: 25px;
+            height: 2px;
+            background-color: var(--color-text-dark);
+            transition: all 0.3s ease;
+        }
+
+        /* ===== HERO CON VIBE PLAYERO ===== */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778706965/t4subnyi4jocp0jo5xnm.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(30,136,229,0.3), rgba(46,204,113,0.2));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--color-white);
+            padding: 0 20px;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-family: var(--font-sans);
+            font-size: 18px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .line-decoration {
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-white);
+            opacity: 0.8;
+        }
+
+        .hero-logo-container {
+            margin-bottom: 30px;
+        }
+
+        .hero-logo {
+            max-height: 300px;
+            width: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 72px;
+            font-style: italic;
+            font-weight: 400;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #fff, #e0f2fe);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .hero-address {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--color-white);
+            margin-top: 15px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            background: rgba(10,47,68,0.6);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-white);
+            color: var(--color-white);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-white);
+            color: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-filled {
+            background: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .btn-filled:hover {
+            background: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
+            transform: translateY(-3px);
+        }
+
+        /* ===== SECCIONES GENERALES ===== */
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--color-text-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title.centered {
+            text-align: center;
+        }
+
+        .section-subtitle-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .section-subtitle-container.centered {
+            justify-content: center;
+        }
+
+        .line-small {
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-primary);
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-primary);
+        }
+
+        /* ABOUT */
+        .about-section {
+            padding: 100px 0;
+            background-color: var(--color-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* GALERÍA */
+        .gallery-section {
+            padding: 80px 0;
+            background: linear-gradient(120deg, #f0f9ff, #ffffff);
+        }
+
+        #gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+
+        .gallery-img {
+            width: calc(33.333% - 14px);
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+        }
+
+        /* INFO SECTION */
+        .info-section {
+            padding: 80px 0;
+            background-color: var(--color-accent-sand);
+        }
+
+        .info-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--color-white);
+            padding: 50px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.05);
+            border-radius: 48px;
+            text-align: center;
+            border: 1px solid rgba(30,136,229,0.2);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .info-item h4 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-style: italic;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .info-item p {
+            color: var(--color-text-light);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* DELIVERY SECTION */
+        .delivery-section {
+            padding: 100px 0;
+            background-color: var(--color-white);
+        }
+
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .delivery-text p {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .delivery-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 32px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background-color: var(--color-footer);
+            padding: 60px 0;
+            color: #cbd5e6;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--color-white);
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 56px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-images { order: -1; }
+            .delivery-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggler { display: flex; }
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background-color: white;
+                padding: 25px;
+                gap: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                transform: translateY(-120%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .hero-title { font-size: 42px; }
+            .hero-subtitle { font-size: 14px; }
+            .section-title { font-size: 34px; }
+            .gallery-img { width: calc(50% - 10px); }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 32px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 250px; text-align: center; }
+            .about-images { grid-template-columns: 1fr; }
+            .about-image { height: 250px; }
+            .gallery-img { width: 100%; }
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content, .about-section, .gallery-section, .info-section, .delivery-section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track { background: #e0f2fe; }
+        ::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 10px; }
+    </style>
+
+    <script>
+        window.MENU_TECH_STATE = {
+            "lang":"es",
+            "showReservations":true,
+            "showAbout":true,
+            "showGallery":true,
+            "showInfo":true,
+            "showDelivery":true,
+            "cuid":"2cb357ed-5e29-4655-a75a-62edaaac74bc",
+            "ruid":"aaee0801-e9be-4a0e-a1ee-321a5099f39c",
+            "title":"Margaritas Mexican Restaurant",
+            "logoImg":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778700973/jntdt5svapswqxhjndp5.png",
+            "heroAddress":"1601 Dinah Shore Blvd, Winchester, TN 37398",
+            "heroImg":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778706965/t4subnyi4jocp0jo5xnm.jpg",
+            "aboutImg1":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778706969/aactuciouompyvrr9nul.png",
+            "aboutImg2":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778706974/uzl7ay60tdox0klxlvew.png",
+            "deliveryImg":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778707195/lf6r99l0p11wxndlpoqb.png",
+            "gallery":["https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778706986/gg8mjphuqnntig3kjzyf.png"],
+            "contact":{"phone":"931-962-9899","address":"1601 Dinah Shore Blvd, Winchester, TN 37398","hours":"Monday - Sunday: 5PM - 10PM"},
+            "socials":[{"platform":"instagram","url":"https://www.instagram.com/margaritasmexicanrest/"},{"platform":"facebook","url":"https://www.facebook.com/lasmargaritasmexicanrest"}],
+            "paragraphs":{
+                "about":"Experience the authentic taste of Mexican cuisine in a warm, family-friendly atmosphere full of tradition. At Margaritas, we combine authentic recipes, fresh ingredients, and a welcoming Mexican-style environment to create a unique dining experience every time you visit.\n\nThe secret to our success is simple: creating exceptional meals using fresh, high-quality ingredients that capture the true essence of Mexican cooking in every bite.\n\nOur mission is to help you savor the moments that truly matter. Enjoy great food. Sip on a refreshing drink. And above all, unwind and feel at home.",
+                "delivery":"Every dish is carefully prepared using fresh ingredients and traditional Mexican recipes to bring you quality and flavor in every bite.\n\nLooking for food delivery nearby? Not everybody knows or has the time to prepare tasty food.\n\nWhen you want to get served like a king then food delivery from Margaritas will be your best choice."
+            },
+            "titles":{
+                "about-title":"Welcome to Margaritas",
+                "about-subtitle":"About Us",
+                "gallery-title":"Delicious Mexican Food",
+                "gallery-subtitle":"Love At First Bite",
+                "delivery-title":"Fresh Ingredients & Authentic Flavor",
+                "delivery-subtitle":"Get Served Like a King",
+                "info-title":"Information",
+                "info-subtitle":"Visit Us"
+            },
+            "info":{
+                "hours":"Monday – Sunday | 5PM – 10PM",
+                "phone":"(931) 962 - 9899",
+                "address":"1601 Dinah Shore Blvd, Winchester, TN 37398"
+            }
+        };
+    </script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="container nav-container">
+        <a href="#" class="navbar-brand" id="nav-brand">Margaritas Mexican</a>
+        <button class="navbar-toggler" id="navbar-toggler" aria-label="Toggle navigation">
+            <span class="toggler-icon"></span>
+            <span class="toggler-icon"></span>
+            <span class="toggler-icon"></span>
+        </button>
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item"><a href="#" class="nav-link active" data-es="Inicio" data-en="Home">Inicio</a></li>
+            <li class="nav-item"><a href="#gallery-section" class="nav-link" data-es="Galería" data-en="Gallery">Galería</a></li>
+            <li class="nav-item" style="display: flex; align-items: center; gap: 12px; margin-left: 10px; border-left: 1px solid #ccc; padding-left: 20px;">
+                <span id="lang-es" style="cursor: pointer; font-weight: 700; color: var(--color-primary); font-size: 13px;">ES</span>
+                <span style="color: #aaa;">|</span>
+                <span id="lang-en" style="cursor: pointer; font-weight: 400; color: #777; font-size: 13px;">EN</span>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero" id="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-logo-container">
+            <img src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778700973/jntdt5svapswqxhjndp5.png" id="hero-logo" alt="Logo Margaritas" class="hero-logo">
+        </div>
+        <h2 class="hero-subtitle">
+            <span class="line-decoration"></span>
+            <span id="hero-slogan" data-es="Sabor que transforma" data-en="Flavor that transforms">Sabor que transforma</span>
+            <span class="line-decoration"></span>
+        </h2>
+        <div class="hero-buttons">
+            <script src="https://www.fbgcdn.com/embedder/js/ewm2.js"></script>
+            <script src="https://menutech.xyz/menutechUI.min.js"></script>
+            <menutech-orders id="hero-orders" cuid="2cb357ed-5e29-4655-a75a-62edaaac74bc" ruid="aaee0801-e9be-4a0e-a1ee-321a5099f39c" background="#1e88e5" color="#ffffff"></menutech-orders>
+            <div id="hero-reservations-wrapper" style="display: inline-block;">
+                <menutech-reservations id="hero-reservations" cuid="2cb357ed-5e29-4655-a75a-62edaaac74bc" ruid="aaee0801-e9be-4a0e-a1ee-321a5099f39c" background="#0a2f44" color="#ffffff"></menutech-reservations>
+            </div>
+            <script>setTimeout(() => { if(window.glfBindButtons) window.glfBindButtons(); }, 800);</script>
+        </div>
+        <p class="hero-address" id="hero-address">1601 Dinah Shore Blvd, Winchester, TN 37398</p>
+    </div>
+</header>
+
+<!-- About Us Section -->
+<section class="about-section" id="about-section">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2 class="section-title" id="about-title" data-es="Bienvenido a Margaritas" data-en="Welcome to Margaritas">Bienvenido a Margaritas</h2>
+                <span class="section-subtitle-container">
+                    <span class="line-small"></span>
+                    <span class="section-subtitle" id="about-subtitle" data-es="Sobre Nosotros" data-en="About Us">Sobre Nosotros</span>
+                </span>
+                <p id="about-p1" data-es="Vive la auténtica experiencia de la cocina mexicana en un ambiente cálido y familiar lleno de tradición. En Margaritas, combinamos recetas auténticas, ingredientes frescos y un ambiente acogedor para crear una experiencia única cada vez que nos visitas." data-en="Experience the authentic taste of Mexican cuisine in a warm, family-friendly atmosphere full of tradition. At Margaritas, we combine authentic recipes, fresh ingredients, and a welcoming Mexican-style environment to create a unique dining experience every time you visit.">Vive la auténtica experiencia de la cocina mexicana en un ambiente cálido y familiar lleno de tradición. En Margaritas, combinamos recetas auténticas, ingredientes frescos y un ambiente acogedor para crear una experiencia única cada vez que nos visitas.</p>
+                <p id="about-p2" data-es="El secreto de nuestro éxito es simple: creamos comidas excepcionales usando ingredientes frescos y de alta calidad que capturan la verdadera esencia de la cocina mexicana en cada bocado." data-en="The secret to our success is simple: creating exceptional meals using fresh, high-quality ingredients that capture the true essence of Mexican cooking in every bite.">El secreto de nuestro éxito es simple: creamos comidas excepcionales usando ingredientes frescos y de alta calidad que capturan la verdadera esencia de la cocina mexicana en cada bocado.</p>
+                <p id="about-p3" data-es="Nuestra misión es ayudarte a saborear los momentos que realmente importan. Disfruta de buena comida, bebe un refrescante cóctel y, sobre todo, relájate y siéntete como en casa. Agradecemos sinceramente tu apoyo y confianza." data-en="Our mission is to help you savor the moments that truly matter. Enjoy great food. Sip on a refreshing drink. And above all, unwind and feel at home. We sincerely appreciate your continued support and trust.">Nuestra misión es ayudarte a saborear los momentos que realmente importan. Disfruta de buena comida, bebe un refrescante cóctel y, sobre todo, relájate y siéntete como en casa. Agradecemos sinceramente tu apoyo y confianza.</p>
+            </div>
+            <div class="about-images">
+                <img id="about-img-1" src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778706969/aactuciouompyvrr9nul.png" alt="Platillo Mexicano" class="about-image">
+                <img id="about-img-2" src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778706974/uzl7ay60tdox0klxlvew.png" alt="Ambiente Playeros" class="about-image">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery-section" id="gallery-section">
+    <div class="container">
+        <h2 class="section-title centered" id="gallery-title" data-es="Deliciosa Comida Mexicana" data-en="Delicious Mexican Food">Deliciosa Comida Mexicana</h2>
+        <span class="section-subtitle-container centered">
+            <span class="line-small"></span>
+            <span class="section-subtitle" id="gallery-subtitle" data-es="Amor al primer bocado" data-en="Love At First Bite">Amor al primer bocado</span>
+        </span>
+        <div id="gallery-container">
+            <!-- Imágenes de galería se cargan dinámicamente -->
+        </div>
+    </div>
+</section>
+
+<!-- Info Section -->
+<section class="info-section" id="info-section">
+    <div class="container">
+        <div class="info-box">
+            <h2 class="section-title centered" id="info-title" data-es="Información" data-en="Information">Información</h2>
+            <span class="section-subtitle-container centered">
+                <span class="line-small"></span>
+                <span class="section-subtitle" id="info-subtitle" data-es="Visítanos" data-en="Visit Us">Visítanos</span>
+            </span>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4 data-es="Horarios" data-en="Opening Hours">Horarios</h4>
+                    <p id="info-hours">Lunes - Domingo: 5PM - 10PM</p>
+                </div>
+                <div class="info-item">
+                    <h4 data-es="Teléfono" data-en="Phone">Teléfono</h4>
+                    <p id="info-phone">(931) 962 - 9899</p>
+                </div>
+                <div class="info-item">
+                    <h4 data-es="Dirección" data-en="Address">Dirección</h4>
+                    <p id="info-address">1601 Dinah Shore Blvd, Winchester, TN 37398</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Delivery Section -->
+<section class="delivery-section" id="delivery-section">
+    <div class="container">
+        <div class="delivery-grid">
+            <div class="delivery-text">
+                <h2 class="section-title" id="delivery-title" data-es="Ingredientes Frescos & Sabor Auténtico" data-en="Fresh Ingredients & Authentic Flavor">Ingredientes Frescos & Sabor Auténtico</h2>
+                <span class="section-subtitle-container">
+                    <span class="line-small"></span>
+                    <span class="section-subtitle" id="delivery-subtitle" data-es="Disfruta como un Rey" data-en="Get Served Like a King">Disfruta como un Rey</span>
+                </span>
+                <p id="delivery-p1" data-es="Cada plato está cuidadosamente preparado con ingredientes frescos y recetas tradicionales mexicanas para brindarte calidad y sabor en cada bocado." data-en="Every dish is carefully prepared using fresh ingredients and traditional Mexican recipes to bring you quality and flavor in every bite.">Cada plato está cuidadosamente preparado con ingredientes frescos y recetas tradicionales mexicanas para brindarte calidad y sabor en cada bocado.</p>
+                <p id="delivery-p2" data-es="¿Buscas comida a domicilio cerca de ti? No todo el mundo sabe o tiene tiempo para preparar comida sabrosa." data-en="Looking for food delivery nearby? Not everybody knows or has the time to prepare tasty food.">¿Buscas comida a domicilio cerca de ti? No todo el mundo sabe o tiene tiempo para preparar comida sabrosa.</p>
+                <p id="delivery-p3" data-es="Cuando quieras que te sirvan como a un rey, la comida a domicilio de Margaritas será tu mejor opción." data-en="When you want to get served like a king then food delivery from Margaritas will be your best choice.">Cuando quieras que te sirvan como a un rey, la comida a domicilio de Margaritas será tu mejor opción.</p>
+            </div>
+            <div class="delivery-image-container">
+                <img id="delivery-image" src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778707195/lf6r99l0p11wxndlpoqb.png" alt="Delivery de Comida Mexicana" class="delivery-image">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 class="footer-title" data-es="Contáctanos" data-en="Contact Us">Contáctanos</h4>
+                <p id="footer-address">1601 Dinah Shore Blvd, Winchester, TN 37398</p>
+                <p id="footer-phone">Teléfono: (931) 962 - 9899</p>
+                <div id="social-icons" style="margin-top: 20px; display: flex; gap: 18px; justify-content: center;">
+                    <!-- Redes sociales se llenan dinámicamente -->
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title" data-es="Horarios" data-en="Opening Hours">Horarios</h4>
+                <p id="footer-hours">Lunes - Domingo: 5PM - 10PM</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ========== TRADUCCIÓN COMPLETA ==========
+    function applyLanguage(lang) {
+        document.querySelectorAll('[data-es], [data-en]').forEach(el => {
+            const text = el.getAttribute(`data-${lang}`);
+            if (text) el.textContent = text;
+        });
+        
+        // Actualizar estilo de botones de idioma
+        const esBtn = document.getElementById('lang-es');
+        const enBtn = document.getElementById('lang-en');
+        if (esBtn && enBtn) {
+            if (lang === 'es') {
+                esBtn.style.fontWeight = '700';
+                esBtn.style.color = 'var(--color-primary)';
+                enBtn.style.fontWeight = '400';
+                enBtn.style.color = '#777';
+            } else {
+                enBtn.style.fontWeight = '700';
+                enBtn.style.color = 'var(--color-primary)';
+                esBtn.style.fontWeight = '400';
+                esBtn.style.color = '#777';
+            }
+        }
+        // Guardar preferencia
+        localStorage.setItem('prefLang', lang);
+    }
+
+    // ========== ACTUALIZAR UI CON DATOS DINÁMICOS ==========
+    function updateUI(data) {
+        if (!data) return;
+        if (data.lang) applyLanguage(data.lang);
+        if (data.title) document.getElementById('nav-brand').textContent = data.title;
+        if (data.logoImg) document.getElementById('hero-logo').src = data.logoImg;
+        if (data.heroAddress) document.getElementById('hero-address').textContent = data.heroAddress;
+        if (data.heroImg) document.querySelector('.hero').style.backgroundImage = `url('${data.heroImg}')`;
+        if (data.aboutImg1) document.getElementById('about-img-1').src = data.aboutImg1;
+        if (data.aboutImg2) document.getElementById('about-img-2').src = data.aboutImg2;
+        if (data.deliveryImg) document.getElementById('delivery-image').src = data.deliveryImg;
+        
+        // Textos de párrafos (si existen)
+        if (data.paragraphs) {
+            if (data.paragraphs.about) {
+                const aboutParas = data.paragraphs.about.split('\n\n');
+                for(let i=0; i<aboutParas.length; i++) {
+                    const p = document.getElementById(`about-p${i+1}`);
+                    if(p) p.textContent = aboutParas[i];
+                }
+            }
+            if (data.paragraphs.delivery) {
+                const delParas = data.paragraphs.delivery.split('\n\n');
+                for(let i=0; i<delParas.length; i++) {
+                    const p = document.getElementById(`delivery-p${i+1}`);
+                    if(p) p.textContent = delParas[i];
+                }
+            }
+        }
+        // Títulos
+        if (data.titles) {
+            if(data.titles['about-title']) document.getElementById('about-title').textContent = data.titles['about-title'];
+            if(data.titles['about-subtitle']) document.getElementById('about-subtitle').textContent = data.titles['about-subtitle'];
+            if(data.titles['gallery-title']) document.getElementById('gallery-title').textContent = data.titles['gallery-title'];
+            if(data.titles['gallery-subtitle']) document.getElementById('gallery-subtitle').textContent = data.titles['gallery-subtitle'];
+            if(data.titles['delivery-title']) document.getElementById('delivery-title').textContent = data.titles['delivery-title'];
+            if(data.titles['delivery-subtitle']) document.getElementById('delivery-subtitle').textContent = data.titles['delivery-subtitle'];
+            if(data.titles['info-title']) document.getElementById('info-title').textContent = data.titles['info-title'];
+            if(data.titles['info-subtitle']) document.getElementById('info-subtitle').textContent = data.titles['info-subtitle'];
+        }
+        // Info y footer
+        if (data.info) {
+            document.getElementById('info-hours').innerHTML = (data.info.hours || '').replace(/\n/g,'<br>');
+            document.getElementById('info-phone').textContent = data.info.phone || '';
+            document.getElementById('info-address').textContent = data.info.address || '';
+            document.getElementById('footer-hours').innerHTML = (data.info.hours || '').replace(/\n/g,'<br>');
+            document.getElementById('footer-phone').textContent = (data.info.phone ? 'Teléfono: '+data.info.phone : '');
+            document.getElementById('footer-address').textContent = data.info.address || '';
+        }
+        // Galería
+        if (data.gallery && data.gallery.length) {
+            const galleryContainer = document.getElementById('gallery-container');
+            galleryContainer.innerHTML = data.gallery.map(img => `<img src="${img}" class="gallery-img" alt="Platillo mexicano">`).join('');
+        }
+        // Redes sociales
+        if (data.socials) {
+            const socialIcons = { instagram: '<svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>',
+            facebook: '<svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>' };
+            const container = document.getElementById('social-icons');
+            container.innerHTML = data.socials.map(s => `<a href="${s.url}" target="_blank" style="color: #cbd5e6; transition: color 0.3s;" onmouseover="this.style.color='#1e88e5'" onmouseout="this.style.color='#cbd5e6'">${socialIcons[s.platform] || ''}</a>`).join('');
+        }
+    }
+
+    // ========== EVENTOS INICIALES ==========
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.MENU_TECH_STATE) updateUI(window.MENU_TECH_STATE);
+        
+        const langStored = localStorage.getItem('prefLang') || 'es';
+        applyLanguage(langStored);
+        
+        document.getElementById('lang-es').addEventListener('click', () => applyLanguage('es'));
+        document.getElementById('lang-en').addEventListener('click', () => applyLanguage('en'));
+        
+        // Menú hamburguesa
+        const toggler = document.getElementById('navbar-toggler');
+        const menu = document.getElementById('nav-menu');
+        toggler.addEventListener('click', () => {
+            menu.classList.toggle('active');
+            const icons = toggler.querySelectorAll('.toggler-icon');
+            icons.forEach((icon, idx) => {
+                if (menu.classList.contains('active')) {
+                    if(idx===0) icon.style.transform = 'rotate(45deg) translate(5px,5px)';
+                    else if(idx===1) icon.style.opacity = '0';
+                    else if(idx===2) icon.style.transform = 'rotate(-45deg) translate(5px,-5px)';
+                } else {
+                    icon.style.transform = 'none';
+                    icon.style.opacity = '1';
+                }
+            });
+        });
+        
+        // Scroll suave y efecto navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Cambio de padding en navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if(window.scrollY > 50) navbar.style.padding = '8px 0';
+            else navbar.style.padding = '15px 0';
+        });
+        
+        // Observer para animaciones
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('section').forEach(s => {
+            s.style.opacity = '0';
+            s.style.transform = 'translateY(25px)';
+            s.style.transition = 'all 0.7s ease';
+            observer.observe(s);
+        });
+        document.querySelector('.hero').style.opacity = '1';
+        document.querySelector('.hero').style.transform = 'none';
+    });
+    
+    // Recibir actualizaciones desde el editor (si existe)
+    window.addEventListener('message', (event) => {
+        if (event.data.type === 'UPDATE_CONTENT') updateUI(event.data.data);
+    });
+</script>
+</body>
+</html>
